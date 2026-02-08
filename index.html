@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Kesalahan Preparasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    :root {
+      --primary: #4b5563;
+      --primary-light: #6b7684;
+      --accent: #6b7684;
+      --accent-dark: #5a6470;
+      --success: #6b7684;
+      --warning: #8b95a5;
+      --danger: #8b95a5;
+      --light-bg: #f5f7fa;
+      --card-bg: #ffffff;
+      --border: #d1d7e0;
+      --text-primary: #2d3748;
+      --text-secondary: #5a6470;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full bg-slate-50 overflow-auto" style="background-color: var(--light-bg)"><!-- Login Modal -->
+  <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+   <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md mx-4" style="background-color: var(--card-bg)">
+    <div class="text-center mb-6">
+     <div class="text-5xl mb-4">
+      🔐
+     </div>
+     <h1 class="text-2xl font-bold mb-2" style="color: var(--text-primary)">Masuk ke Aplikasi</h1>
+     <p style="color: var(--text-secondary)">Masukkan kode keamanan untuk melanjutkan</p>
+    </div>
+    <form id="login-form" class="space-y-4">
+     <div><input type="password" id="login-code-input" placeholder="Masukkan kode 4 digit" maxlength="4" class="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:border-0 transition-all text-center text-3xl tracking-widest font-bold" style="border-color: var(--border); focus:ring-color: var(--accent)" autocomplete="off">
+     </div>
+     <div id="login-error" class="text-red-500 text-sm hidden text-center">
+      ❌ Kode salah! Silakan coba lagi.
+     </div><button type="submit" class="w-full px-6 py-3 text-white font-bold rounded-xl transition-all shadow-md hover:shadow-lg" style="background-color: var(--accent)"> 🔓 Masuk </button>
+    </form>
+    <div class="mt-6 rounded-xl p-4 text-sm" style="background-color: var(--light-bg); border: 1px solid var(--border); color: var(--accent)">
+     <p class="font-medium mb-2">💡 Petunjuk</p>
+     <p>Gunakan kode keamanan untuk masuk ke aplikasi</p>
+    </div>
+   </div>
+  </div>
+  <div class="app-wrapper h-full w-full min-h-full hidden">
+   <div class="max-w-6xl mx-auto p-4 md:p-6"><!-- Header with Settings Button -->
+    <div class="flex justify-between items-start gap-4 mb-6">
+     <header class="bg-gradient-to-r from-slate-600 to-slate-700 rounded-2xl p-6 shadow-lg flex-1">
+      <h1 id="app-title" class="text-2xl md:text-3xl font-bold text-white text-center">📋 Daftar Kesalahan Preparasi</h1>
+      <p class="text-slate-200 text-center mt-2 text-sm">⚡ Data tersimpan di Canva Sheet &amp; Google Sheets</p>
+     </header><button id="settings-btn" class="px-6 py-3 bg-gradient-to-r from-slate-500 to-slate-600 hover:from-slate-600 hover:to-slate-700 text-white font-medium rounded-2xl transition-all shadow-md hover:shadow-lg flex items-center gap-2 whitespace-nowrap h-fit mt-6"> ⚙️ Pengaturan </button>
+    </div><!-- Form Section -->
+    <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+     <h2 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2"><span class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">✏️</span> Tambah Data Baru</h2>
+     <form id="error-form" class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"><!-- Tanggal -->
+       <div><label for="tanggal" class="block text-sm font-medium text-slate-600 mb-1">Tanggal</label> <input type="date" id="tanggal" required class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+       </div><!-- NIK Dropdown -->
+       <div><label for="nik-select" class="block text-sm font-medium text-slate-600 mb-1">NIK</label> <select id="nik-select" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"> <option value="">-- Pilih NIK --</option> </select>
+       </div><!-- Nama -->
+       <div><label for="nama" class="block text-sm font-medium text-slate-600 mb-1">Nama</label> <input type="text" id="nama" required placeholder="Nama otomatis atau tulis manual" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+       </div>
+      </div><!-- Kesalahan Tulis -->
+      <div><label for="kesalahan-tulis" class="block text-sm font-medium text-slate-600 mb-1">Kesalahan Tulis</label> <textarea id="kesalahan-tulis" rows="2" placeholder="Tuliskan keterangan kesalahan tulis..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all resize-none"></textarea>
+      </div><!-- Lain-lain -->
+      <div><label for="lain-lain" class="block text-sm font-medium text-slate-600 mb-1">Lain-lain</label> <textarea id="lain-lain" rows="2" placeholder="Tuliskan keterangan lain-lain..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all resize-none"></textarea>
+      </div><!-- Keterangan -->
+      <div><label for="keterangan" class="block text-sm font-medium text-slate-600 mb-1">Keterangan</label> <textarea id="keterangan" rows="2" placeholder="Tuliskan keterangan tambahan..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all resize-none"></textarea>
+      </div><!-- Submit Button -->
+      <div class="flex justify-end"><button type="submit" id="submit-btn" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2"> <span>💾</span> Simpan Data </button>
+      </div>
+     </form>
+    </div><!-- Delete Employee Modal -->
+    <div id="delete-employee-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+     <div class="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl">
+      <h3 class="text-lg font-semibold text-slate-800 mb-2">���️ Hapus Karyawan</h3>
+      <p id="delete-employee-msg" class="text-slate-600 mb-4"></p>
+      <div class="flex gap-3 justify-start"><button type="button" id="confirm-delete-employee" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl transition-all"> Ya, Hapus </button> <button type="button" id="cancel-delete-employee" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium rounded-xl transition-all"> Batal </button>
+      </div>
+     </div>
+    </div><!-- Settings Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-start justify-start z-50 p-4">
+     <div class="bg-white rounded-2xl shadow-2xl w-96 max-h-[90vh] overflow-y-auto custom-scrollbar mt-4"><!-- Header -->
+      <div class="sticky top-0 bg-gradient-to-r from-orange-500 to-orange-600 p-6 flex items-center justify-between">
+       <h2 class="text-xl font-bold text-white flex items-center gap-2"><span>⚙️</span> Pengaturan Karyawan</h2><button type="button" id="close-settings-modal" class="text-white hover:bg-orange-700 rounded-lg p-2 transition-all"> ✕ </button>
+      </div><!-- Modal Content -->
+      <div class="p-6 space-y-6"><!-- Add New Employee Section -->
+       <div>
+        <h3 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2"><span class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">➕</span> Tambah Karyawan Baru</h3>
+        <form id="employee-form" class="space-y-3">
+         <div><label for="new-nik" class="block text-sm font-medium text-slate-600 mb-1">NIK</label> <input type="text" id="new-nik" placeholder="Contoh: 1234.01.25" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all">
+         </div>
+         <div><label for="new-nama" class="block text-sm font-medium text-slate-600 mb-1">Nama Karyawan</label> <input type="text" id="new-nama" placeholder="Nama lengkap karyawan" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all">
+         </div><button type="submit" id="add-employee-btn" class="w-full px-6 py-2.5 bg-green-600 hover:bg-green-700 text-white font-medium rounded-xl transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2"> ➕ Tambah Karyawan </button>
+        </form>
+       </div><!-- Divider -->
+       <div class="border-t border-slate-200"></div><!-- Manage Employees Section -->
+       <div>
+        <h3 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2"><span class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">📋</span> Daftar Semua Karyawan</h3>
+        <div id="employees-list-container" class="max-h-96 overflow-y-auto custom-scrollbar space-y-2 border border-slate-200 rounded-xl p-4 bg-slate-50">
+         <div id="employees-list" class="space-y-2"><!-- Employees akan ditampilkan di sini -->
+         </div>
+         <div id="no-employees" class="text-center py-8 text-slate-400">
+          <p class="text-sm">📭 Tidak ada karyawan</p>
+         </div>
+        </div>
+       </div><!-- Footer -->
+       <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-700">
+        <p class="font-medium mb-2">💡 Informasi</p>
+        <ul class="space-y-1 ml-4">
+         <li>✓ Semua karyawan dapat dihapus sesuai kebutuhan</li>
+         <li>✓ Karyawan bawaan (📌) dan manual (✏️) sama-sama dapat dihapus</li>
+         <li>✓ Perubahan akan tersimpan secara otomatis</li>
+        </ul>
+       </div>
+      </div><!-- Footer Buttons -->
+      <div class="sticky bottom-0 bg-slate-50 border-t border-slate-200 p-6 flex justify-end"><button type="button" id="close-settings-btn" class="px-6 py-2.5 bg-slate-300 hover:bg-slate-400 text-slate-800 font-medium rounded-xl transition-all"> Tutup </button>
+      </div>
+     </div>
+    </div><!-- Data Table Section -->
+    <div class="bg-white rounded-2xl shadow-md p-6">
+     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+      <h2 class="text-lg font-semibold text-slate-700 flex items-center gap-2"><span class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">📊</span> Data Kesalahan <span id="data-count" class="text-sm font-normal text-slate-500">(0 data)</span></h2>
+      <div class="flex gap-2 flex-wrap w-full sm:w-auto"><button type="button" id="reset-btn" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl transition-all text-sm flex items-center gap-2 whitespace-nowrap"> 🗑️ Reset Semua Data </button> <button type="button" id="send-btn" class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white font-medium rounded-xl transition-all text-sm flex items-center gap-2 whitespace-nowrap"> 📤 Kirim ke Google Sheets </button>
+      </div>
+     </div><!-- Security Code Modal -->
+     <div id="security-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div class="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl">
+       <h3 class="text-lg font-semibold text-slate-800 mb-2">🔐 Verifikasi Kode Keamanan</h3>
+       <p class="text-slate-600 mb-4">Masukkan kode keamanan untuk melanjutkan operasi reset/hapus data.</p><input type="password" id="security-code-input" placeholder="Masukkan kode 4 digit" maxlength="4" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all text-center text-2xl tracking-widest mb-4">
+       <div id="security-error" class="text-red-500 text-sm mb-4 hidden">
+        ❌ Kode salah! Silakan coba lagi.
+       </div>
+       <div class="flex gap-3 justify-end"><button type="button" id="verify-security" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl transition-all"> Ya, Hapus </button> <button type="button" id="cancel-security" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium rounded-xl transition-all"> Batal </button>
+       </div>
+      </div>
+     </div><!-- Confirmation Modal -->
+     <div id="confirm-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div class="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl">
+       <h3 class="text-lg font-semibold text-slate-800 mb-2">⚠️ Konfirmasi Reset</h3>
+       <p class="text-slate-600 mb-4">Apakah Anda yakin ingin menghapus SEMUA data kesalahan? Tindakan ini tidak dapat dibatalkan.</p>
+       <div class="flex gap-3 justify-end"><button type="button" id="cancel-reset" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium rounded-xl transition-all"> Batal </button> <button type="button" id="confirm-reset" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl transition-all"> Ya, Hapus Semua </button>
+       </div>
+      </div>
+     </div><!-- Delete Item Confirmation -->
+     <div id="delete-item-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div class="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl">
+       <h3 class="text-lg font-semibold text-slate-800 mb-2">🗑️ Hapus Data</h3>
+       <p class="text-slate-600 mb-4">Apakah Anda yakin ingin menghapus data ini?</p>
+       <div class="flex gap-3 justify-end"><button type="button" id="cancel-delete-item" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium rounded-xl transition-all"> Batal </button> <button type="button" id="confirm-delete-item" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl transition-all"> Ya, Hapus </button>
+       </div>
+      </div>
+     </div><!-- Send to Spreadsheet Confirmation -->
+     <div id="send-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div class="bg-white rounded-2xl p-6 max-w-md mx-4 shadow-2xl">
+       <h3 class="text-lg font-semibold text-slate-800 mb-2">📤 Kirim ke Google Sheets</h3>
+       <p id="send-modal-msg" class="text-slate-600 mb-4"></p>
+       <div class="flex gap-3 justify-end"><button type="button" id="cancel-send" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium rounded-xl transition-all"> Batal </button> <button type="button" id="confirm-send" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-xl transition-all"> Ya, Buka Google Sheets </button>
+       </div>
+      </div>
+     </div><!-- Edit Data Modal -->
+     <div id="edit-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar"><!-- Header -->
+       <div class="sticky top-0 bg-gradient-to-r from-blue-500 to-blue-600 p-6 flex items-center justify-between">
+        <h2 class="text-xl font-bold text-white flex items-center gap-2"><span>���️</span> Edit Data Kesalahan</h2><button type="button" id="close-edit-modal" class="text-white hover:bg-blue-700 rounded-lg p-2 transition-all"> ✕ </button>
+       </div><!-- Modal Content -->
+       <div class="p-6 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4"><!-- Tanggal -->
+         <div><label for="edit-tanggal" class="block text-sm font-medium text-slate-600 mb-1">Tanggal</label> <input type="date" id="edit-tanggal" required class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+         </div><!-- NIK -->
+         <div><label for="edit-nik" class="block text-sm font-medium text-slate-600 mb-1">NIK</label> <input type="text" id="edit-nik" placeholder="NIK" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+         </div><!-- Nama -->
+         <div><label for="edit-nama" class="block text-sm font-medium text-slate-600 mb-1">Nama</label> <input type="text" id="edit-nama" placeholder="Nama" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
+         </div>
+        </div><!-- Kesalahan Tulis -->
+        <div><label for="edit-kesalahan-tulis" class="block text-sm font-medium text-slate-600 mb-1">Kesalahan Tulis</label> <textarea id="edit-kesalahan-tulis" rows="2" placeholder="Tuliskan keterangan kesalahan tulis..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none"></textarea>
+        </div><!-- Lain-lain -->
+        <div><label for="edit-lain-lain" class="block text-sm font-medium text-slate-600 mb-1">Lain-lain</label> <textarea id="edit-lain-lain" rows="2" placeholder="Tuliskan keterangan lain-lain..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none"></textarea>
+        </div><!-- Keterangan -->
+        <div><label for="edit-keterangan" class="block text-sm font-medium text-slate-600 mb-1">Keterangan</label> <textarea id="edit-keterangan" rows="2" placeholder="Tuliskan keterangan tambahan..." class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all resize-none"></textarea>
+        </div>
+       </div><!-- Footer Buttons -->
+       <div class="sticky bottom-0 bg-slate-50 border-t border-slate-200 p-6 flex gap-3 justify-end"><button type="button" id="cancel-edit-btn" class="px-6 py-2.5 bg-slate-300 hover:bg-slate-400 text-slate-800 font-medium rounded-xl transition-all"> Batal </button> <button type="button" id="save-edit-btn" class="px-6 py-2.5 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-xl transition-all"> 💾 Simpan Perubahan </button>
+       </div>
+      </div>
+     </div><!-- Table Container -->
+     <div class="overflow-x-auto custom-scrollbar rounded-xl border border-slate-200">
+      <table class="w-full min-w-[800px]">
+       <thead class="bg-slate-50">
+        <tr>
+         <th class="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">No</th>
+         <th class="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Tanggal</th>
+         <th class="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">NIK</th>
+         <th class="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Nama</th>
+         <th class="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Kesalahan Tulis</th>
+         <th class="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Lain-lain</th>
+         <th class="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Keterangan</th>
+         <th class="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Aksi</th>
+        </tr>
+       </thead>
+       <tbody id="data-table-body" class="divide-y divide-slate-100">
+        <tr id="empty-state">
+         <td colspan="8" class="px-4 py-12 text-center text-slate-400">
+          <div class="flex flex-col items-center gap-2"><span class="text-4xl">📭</span>
+           <p>Belum ada data kesalahan</p>
+          </div></td>
+        </tr>
+       </tbody>
+      </table>
+     </div><!-- Loading State -->
+     <div id="loading-state" class="hidden py-8 text-center">
+      <div class="inline-flex items-center gap-2 text-slate-500">
+       <svg class="animate-spin h-5 w-5" viewbox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle> <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+       </svg><span>Memproses...</span>
+      </div>
+     </div>
+    </div><!-- Footer -->
+    <footer class="mt-6 text-center text-sm text-slate-400 pb-4">
+     <p>💡 Data tersimpan di Canva Sheet &amp; Google Sheets secara otomatis</p>
+    </footer>
+   </div>
+  </div>
+  <script>
+    // Google Sheets URL
+    const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycby5U1DtRKcSIQLQRhheDentnF-cHByoL8T3LMIUuwbAkdMsxGbFM0qUqrz7Kvi0Fci0/exec';
+    const SECURITY_CODE = '8686';
+    
+    // Login handler
+    const loginForm = document.getElementById('login-form');
+    const loginCodeInput = document.getElementById('login-code-input');
+    const loginError = document.getElementById('login-error');
+    const loginModal = document.getElementById('login-modal');
+    const appWrapper = document.querySelector('.app-wrapper');
+    
+    // Check if already logged in
+    function isLoggedIn() {
+      return sessionStorage.getItem('app-logged-in') === 'true';
+    }
+    
+    // Set logged in state
+    function setLoggedIn() {
+      sessionStorage.setItem('app-logged-in', 'true');
+    }
+    
+    // Initialize login
+    function initLogin() {
+      if (isLoggedIn()) {
+        loginModal.classList.add('hidden');
+        appWrapper.classList.remove('hidden');
+      } else {
+        loginCodeInput.focus();
+      }
+    }
+    
+    // Handle login form submission
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const code = loginCodeInput.value;
+      
+      if (code === SECURITY_CODE) {
+        loginError.classList.add('hidden');
+        setLoggedIn();
+        
+        // Show success animation
+        loginForm.style.opacity = '0.5';
+        
+        setTimeout(() => {
+          loginModal.classList.add('hidden');
+          appWrapper.classList.remove('hidden');
+          loginForm.style.opacity = '1';
+        }, 500);
+      } else {
+        loginError.classList.remove('hidden');
+        loginCodeInput.value = '';
+        loginCodeInput.focus();
+      }
+    });
+    
+    // Allow Enter key to login
+    loginCodeInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        loginForm.dispatchEvent(new Event('submit'));
+      }
+    });
+    
+    // Track uploaded data
+    let uploadedDataIds = new Set();
+    let pendingAction = null;
+
+    // Default employee list
+    const defaultEmployees = [
+      { nik: "4826.01.25", nama: "Aidil" },
+      { nik: "3438.10.23", nama: "Budi Maulana" },
+      { nik: "5188.06.25", nama: "Abdillah Al Husain" },
+      { nik: "3136.06.23", nama: "Raihan" },
+      { nik: "4321.07.24", nama: "Reksy Moningka" },
+      { nik: "4300.06.24", nama: "Muhammat Alamin" },
+      { nik: "3243.07.23", nama: "Muhammad Fajriansyah" },
+      { nik: "4147.05.24", nama: "LA SURI" },
+      { nik: "3210.07.23", nama: "Yugo Kawiwitan" },
+      { nik: "4299.06.24", nama: "Bayu Prasati Wahyu" },
+      { nik: "4873.02.25", nama: "Agus Maulana" },
+      { nik: "4365.07.24", nama: "Junaidi" },
+      { nik: "3209.07.23", nama: "M Irfanuddin" },
+      { nik: "4323.07.24", nama: "Timotius hatu" },
+      { nik: "3244.07.23", nama: "Wahyu Hidayat" },
+      { nik: "3826.02.24", nama: "Maksimus jehan" },
+      { nik: "4367.07.24", nama: "wildan Mashobir" },
+      { nik: "4366.07.24", nama: "Rahmat" },
+      { nik: "3908.03.24", nama: "Ahmad Muliansyah" },
+      { nik: "2611.08.22", nama: "Rizal Wandi" }
+    ];
+
+    // App state
+    let employees = [...defaultEmployees];
+    let deletedDefaultEmployees = [];
+    let errorData = [];
+    let itemToDelete = null;
+    let employeeToDelete = null;
+
+    // Default config
+    const defaultConfig = {
+      app_title: "📋 Daftar Kesalahan Preparasi"
+    };
+
+    // Load deleted default employees from localStorage
+    function loadDeletedEmployees() {
+      try {
+        const saved = localStorage.getItem('deleted_default_employees');
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {
+        console.error('Failed to load deleted employees');
+      }
+      return [];
+    }
+
+    // Load custom employees from localStorage
+    function loadCustomEmployees() {
+      try {
+        const saved = localStorage.getItem('custom_employees');
+        if (saved) {
+          const customEmps = JSON.parse(saved);
+          customEmps.forEach(emp => {
+            if (!employees.find(e => e.nik === emp.nik)) {
+              employees.push(emp);
+            }
+          });
+        }
+      } catch (e) {
+        console.error('Failed to load custom employees');
+      }
+    }
+
+    // Save deleted default employees to localStorage
+    function saveDeletedEmployees(deleted) {
+      localStorage.setItem('deleted_default_employees', JSON.stringify(deleted));
+    }
+
+    // Save custom employees to localStorage
+    function saveCustomEmployees() {
+      const customEmps = employees.filter(emp => 
+        !defaultEmployees.find(def => def.nik === emp.nik)
+      );
+      localStorage.setItem('custom_employees', JSON.stringify(customEmps));
+    }
+
+    // Populate NIK dropdown
+    function populateNikDropdown() {
+      const select = document.getElementById('nik-select');
+      const currentValue = select.value;
+      
+      select.innerHTML = '<option value="">-- Pilih NIK --</option><option value="manual">✏️ Tulis Manual</option>';
+      
+      employees.sort((a, b) => a.nama.localeCompare(b.nama)).forEach(emp => {
+        const option = document.createElement('option');
+        option.value = emp.nik;
+        option.textContent = `${emp.nik} - ${emp.nama}`;
+        select.appendChild(option);
+      });
+      
+      if (currentValue && [...select.options].find(o => o.value === currentValue)) {
+        select.value = currentValue;
+      }
+    }
+
+    // Render all employees list
+    function renderEmployeesList() {
+      const listContainer = document.getElementById('employees-list');
+      const noEmployees = document.getElementById('no-employees');
+      
+      if (employees.length === 0) {
+        listContainer.innerHTML = '';
+        noEmployees.classList.remove('hidden');
+        return;
+      }
+      
+      noEmployees.classList.add('hidden');
+      
+      const sortedEmployees = [...employees].sort((a, b) => a.nama.localeCompare(b.nama));
+      
+      listContainer.innerHTML = sortedEmployees.map(emp => {
+        const isDefault = defaultEmployees.find(def => def.nik === emp.nik);
+        return `
+          <div class="flex items-center justify-between p-3 bg-white rounded-lg hover:bg-slate-50 transition-colors border border-slate-200">
+            <div class="flex-1">
+              <p class="font-medium text-slate-700">${emp.nama}</p>
+              <p class="text-sm text-slate-500">${emp.nik}</p>
+              ${isDefault ? '<p class="text-xs text-blue-600 font-medium mt-1">���� Karyawan Bawaan</p>' : '<p class="text-xs text-orange-600 font-medium mt-1">✏️ Karyawan Manual</p>'}
+            </div>
+            <button type="button" class="delete-employee-btn px-3 py-1.5 bg-red-100 hover:bg-red-200 text-red-600 text-xs font-medium rounded-lg transition-all" data-nik="${emp.nik}">
+              🗑���
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Handle NIK selection
+    document.getElementById('nik-select').addEventListener('change', function() {
+      const namaInput = document.getElementById('nama');
+      if (this.value === 'manual') {
+        namaInput.value = '';
+        namaInput.placeholder = 'Tulis nama manual';
+        namaInput.focus();
+      } else if (this.value) {
+        const emp = employees.find(e => e.nik === this.value);
+        if (emp) {
+          namaInput.value = emp.nama;
+        }
+      } else {
+        namaInput.value = '';
+        namaInput.placeholder = 'Nama otomatis atau tulis manual';
+      }
+    });
+
+    // Format date for display
+    function formatDate(dateStr) {
+      if (!dateStr) return '-';
+      const date = new Date(dateStr);
+      return date.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    // Get sorted data by date (earliest first)
+    function getSortedData(data = errorData) {
+      return [...data].sort((a, b) => {
+        const dateA = new Date(a.tanggal);
+        const dateB = new Date(b.tanggal);
+        return dateA - dateB;
+      });
+    }
+
+    // Render table
+    function renderTable() {
+      const tbody = document.getElementById('data-table-body');
+      const emptyState = document.getElementById('empty-state');
+      const countEl = document.getElementById('data-count');
+      
+      const sortedData = getSortedData();
+      
+      countEl.textContent = `(${sortedData.length} data)`;
+      
+      if (sortedData.length === 0) {
+        tbody.innerHTML = '';
+        tbody.appendChild(createEmptyState());
+        return;
+      }
+      
+      const existingRows = new Map();
+      tbody.querySelectorAll('tr[data-id]').forEach(row => {
+        existingRows.set(row.dataset.id, row);
+      });
+      
+      const empty = tbody.querySelector('#empty-state');
+      if (empty) empty.remove();
+      
+      sortedData.forEach((item, index) => {
+        const existingRow = existingRows.get(item.__backendId);
+        
+        if (existingRow) {
+          updateRow(existingRow, item, index);
+          existingRows.delete(item.__backendId);
+        } else {
+          const newRow = createRow(item, index);
+          tbody.appendChild(newRow);
+        }
+      });
+      
+      existingRows.forEach(row => row.remove());
+      
+      sortedData.forEach((item, index) => {
+        const row = tbody.querySelector(`tr[data-id="${item.__backendId}"]`);
+        if (row) {
+          row.querySelector('td:first-child').textContent = index + 1;
+          tbody.appendChild(row);
+        }
+      });
+    }
+
+    function createEmptyState() {
+      const tr = document.createElement('tr');
+      tr.id = 'empty-state';
+      tr.innerHTML = `
+        <td colspan="8" class="px-4 py-12 text-center text-slate-400">
+          <div class="flex flex-col items-center gap-2">
+            <span class="text-4xl">📭</span>
+            <p>Belum ada data kesalahan</p>
+          </div>
+        </td>
+      `;
+      return tr;
+    }
+
+    function createRow(item, index) {
+      const tr = document.createElement('tr');
+      tr.dataset.id = item.__backendId;
+      tr.className = 'hover:bg-slate-50 transition-colors';
+      tr.innerHTML = `
+        <td class="px-4 py-3 text-sm text-slate-600">${index + 1}</td>
+        <td class="px-4 py-3 text-sm text-slate-700 font-medium">${formatDate(item.tanggal)}</td>
+        <td class="px-4 py-3 text-sm text-slate-600">${item.nik || '-'}</td>
+        <td class="px-4 py-3 text-sm text-slate-700 font-medium">${item.nama || '-'}</td>
+        <td class="px-4 py-3 text-sm text-slate-600 max-w-[150px] truncate" title="${item.kesalahan_tulis || ''}">${item.kesalahan_tulis || '-'}</td>
+        <td class="px-4 py-3 text-sm text-slate-600 max-w-[150px] truncate" title="${item.lain_lain || ''}">${item.lain_lain || '-'}</td>
+        <td class="px-4 py-3 text-sm text-slate-600 max-w-[150px] truncate" title="${item.keterangan || ''}">${item.keterangan || '-'}</td>
+        <td class="px-4 py-3 flex gap-2">
+          <button type="button" class="edit-btn px-3 py-1.5 bg-blue-100 hover:bg-blue-200 text-blue-600 text-xs font-medium rounded-lg transition-all" data-id="${item.__backendId}">
+            ✏️ Edit
+          </button>
+          <button type="button" class="delete-btn px-3 py-1.5 bg-red-100 hover:bg-red-200 text-red-600 text-xs font-medium rounded-lg transition-all" data-id="${item.__backendId}">
+            🗑️ Hapus
+          </button>
+        </td>
+      `;
+      return tr;
+    }
+
+    function updateRow(row, item, index) {
+      const cells = row.querySelectorAll('td');
+      cells[0].textContent = index + 1;
+      cells[1].textContent = formatDate(item.tanggal);
+      cells[2].textContent = item.nik || '-';
+      cells[3].textContent = item.nama || '-';
+      cells[4].textContent = item.kesalahan_tulis || '-';
+      cells[4].title = item.kesalahan_tulis || '';
+      cells[5].textContent = item.lain_lain || '-';
+      cells[5].title = item.lain_lain || '';
+      cells[6].textContent = item.keterangan || '-';
+      cells[6].title = item.keterangan || '';
+    }
+
+    // Form submission
+    document.getElementById('error-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const nikSelect = document.getElementById('nik-select');
+      const nik = nikSelect.value === 'manual' ? '' : nikSelect.value;
+      
+      const newRecord = {
+        id: Date.now().toString(),
+        tanggal: document.getElementById('tanggal').value,
+        nik: nik,
+        nama: document.getElementById('nama').value,
+        kesalahan_tulis: document.getElementById('kesalahan-tulis').value,
+        lain_lain: document.getElementById('lain-lain').value,
+        keterangan: document.getElementById('keterangan').value,
+        created_at: new Date().toISOString()
+      };
+      
+      if (errorData.length >= 999) {
+        showToast('Batas maksimum 999 data tercapai. Hapus beberapa data terlebih dahulu.', 'error');
+        return;
+      }
+      
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="animate-spin">💫</span> Menyimpan...';
+      
+      const result = await window.dataSdk.create(newRecord);
+      
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<span>💾</span> Simpan Data';
+      
+      if (result.isOk) {
+        this.reset();
+        document.getElementById('tanggal').valueAsDate = new Date();
+        showToast('✅ Data berhasil disimpan!', 'success');
+      } else {
+        showToast('Gagal menyimpan data. Silakan coba lagi.', 'error');
+      }
+    });
+
+    // Add employee form
+    document.getElementById('employee-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const newNik = document.getElementById('new-nik').value.trim();
+      const newNama = document.getElementById('new-nama').value.trim();
+      
+      if (!newNik || !newNama) {
+        showToast('NIK dan Nama harus diisi!', 'error');
+        return;
+      }
+      
+      if (employees.find(e => e.nik === newNik)) {
+        showToast('NIK sudah ada dalam daftar!', 'error');
+        return;
+      }
+      
+      employees.push({ nik: newNik, nama: newNama });
+      saveCustomEmployees();
+      populateNikDropdown();
+      renderEmployeesList();
+      
+      document.getElementById('new-nik').value = '';
+      document.getElementById('new-nama').value = '';
+      
+      showToast(`Karyawan ${newNama} berhasil ditambahkan!`, 'success');
+    });
+
+    // Settings button event listeners
+    document.getElementById('settings-btn').addEventListener('click', function() {
+      document.getElementById('settings-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-settings-modal').addEventListener('click', function() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    });
+
+    document.getElementById('close-settings-btn').addEventListener('click', function() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    });
+
+    document.getElementById('settings-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.add('hidden');
+      }
+    });
+
+    // Delete employee event listener
+    document.getElementById('employees-list').addEventListener('click', function(e) {
+      if (e.target.classList.contains('delete-employee-btn')) {
+        const nik = e.target.dataset.nik;
+        employeeToDelete = employees.find(emp => emp.nik === nik);
+        if (employeeToDelete) {
+          document.getElementById('delete-employee-msg').textContent = 
+            `Hapus karyawan "${employeeToDelete.nama}" (${employeeToDelete.nik})?`;
+          document.getElementById('delete-employee-modal').classList.remove('hidden');
+        }
+      }
+    });
+
+    document.getElementById('cancel-delete-employee').addEventListener('click', function() {
+      document.getElementById('delete-employee-modal').classList.add('hidden');
+      employeeToDelete = null;
+    });
+
+    document.getElementById('confirm-delete-employee').addEventListener('click', function() {
+      if (!employeeToDelete) return;
+      
+      showToast(`🗑��� Menghapus karyawan ${employeeToDelete.nama}...`, 'success');
+      
+      employees = employees.filter(emp => emp.nik !== employeeToDelete.nik);
+      
+      const isDefault = defaultEmployees.find(def => def.nik === employeeToDelete.nik);
+      if (isDefault) {
+        deletedDefaultEmployees.push(employeeToDelete.nik);
+        saveDeletedEmployees(deletedDefaultEmployees);
+      }
+      
+      saveCustomEmployees();
+      populateNikDropdown();
+      renderEmployeesList();
+      
+      document.getElementById('delete-employee-modal').classList.add('hidden');
+      employeeToDelete = null;
+    });
+
+    // Edit and Delete single item
+    let itemToEdit = null;
+    document.getElementById('data-table-body').addEventListener('click', function(e) {
+      if (e.target.classList.contains('edit-btn')) {
+        const id = e.target.dataset.id;
+        itemToEdit = errorData.find(item => item.__backendId === id);
+        if (itemToEdit) {
+          pendingAction = 'edit-item';
+          document.getElementById('security-code-input').value = '';
+          document.getElementById('security-error').classList.add('hidden');
+          document.getElementById('security-modal').classList.remove('hidden');
+        }
+      } else if (e.target.classList.contains('delete-btn')) {
+        const id = e.target.dataset.id;
+        itemToDelete = errorData.find(item => item.__backendId === id);
+        if (itemToDelete) {
+          pendingAction = 'delete-item';
+          document.getElementById('security-code-input').value = '';
+          document.getElementById('security-error').classList.add('hidden');
+          document.getElementById('security-modal').classList.remove('hidden');
+        }
+      }
+    });
+
+    document.getElementById('cancel-delete-item').addEventListener('click', function() {
+      document.getElementById('delete-item-modal').classList.add('hidden');
+      itemToDelete = null;
+    });
+
+    // Edit modal handlers
+    document.getElementById('close-edit-modal').addEventListener('click', function() {
+      document.getElementById('edit-modal').classList.add('hidden');
+      itemToEdit = null;
+    });
+
+    document.getElementById('cancel-edit-btn').addEventListener('click', function() {
+      document.getElementById('edit-modal').classList.add('hidden');
+      itemToEdit = null;
+    });
+
+    document.getElementById('edit-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.add('hidden');
+        itemToEdit = null;
+      }
+    });
+
+    document.getElementById('confirm-delete-item').addEventListener('click', async function() {
+      if (!itemToDelete) return;
+      
+      this.disabled = true;
+      this.textContent = 'Menghapus...';
+      
+      console.log('Menghapus item:', itemToDelete);
+      
+      // Step 1: Delete dari Canva Sheet dulu
+      const result = await window.dataSdk.delete(itemToDelete);
+      console.log('Canva delete result:', result.isOk);
+      
+      if (result.isOk) {
+        // Step 2: Tunggu sebentar, baru delete dari Google Sheets
+        await new Promise(resolve => setTimeout(resolve, 500));
+        
+        console.log('Mulai delete dari Google Sheets');
+        await deleteFromGoogleSheets([itemToDelete]);
+        
+        uploadedDataIds.delete(itemToDelete.id);
+        showToast('✅ Data dihapus dari Canva & Google Sheets!', 'success');
+      } else {
+        showToast('❌ Gagal menghapus data.', 'error');
+      }
+      
+      this.disabled = false;
+      this.textContent = 'Ya, Hapus';
+      document.getElementById('delete-item-modal').classList.add('hidden');
+      itemToDelete = null;
+    });
+
+    // Save edit handler
+    document.getElementById('save-edit-btn').addEventListener('click', async function() {
+      if (!itemToEdit) return;
+      
+      const updatedRecord = {
+        ...itemToEdit,
+        tanggal: document.getElementById('edit-tanggal').value,
+        nik: document.getElementById('edit-nik').value,
+        nama: document.getElementById('edit-nama').value,
+        kesalahan_tulis: document.getElementById('edit-kesalahan-tulis').value,
+        lain_lain: document.getElementById('edit-lain-lain').value,
+        keterangan: document.getElementById('edit-keterangan').value
+      };
+      
+      this.disabled = true;
+      this.innerHTML = '<span class="animate-spin">💫</span> Menyimpan...';
+      
+      const result = await window.dataSdk.update(updatedRecord);
+      
+      this.disabled = false;
+      this.innerHTML = '💾 Simpan Perubahan';
+      document.getElementById('edit-modal').classList.add('hidden');
+      
+      if (result.isOk) {
+        showToast('Data berhasil diperbarui!', 'success');
+      } else {
+        showToast('Gagal memperbarui data.', 'error');
+      }
+      
+      itemToEdit = null;
+    });
+
+    document.getElementById('cancel-reset').addEventListener('click', function() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    });
+
+    document.getElementById('confirm-reset').addEventListener('click', async function() {
+      this.disabled = true;
+      this.textContent = 'Menghapus...';
+      
+      for (const item of errorData) {
+        await window.dataSdk.delete(item);
+      }
+      
+      // Delete semua dari Google Sheets
+      deleteAllFromGoogleSheets();
+      uploadedDataIds.clear();
+      
+      this.disabled = false;
+      this.textContent = 'Ya, Hapus Semua';
+      document.getElementById('confirm-modal').classList.add('hidden');
+      
+      showToast('Semua data berhasil dihapus dari Canva & Google Sheets!', 'success');
+    });
+
+    // Security Code Handlers
+    document.getElementById('cancel-security').addEventListener('click', function() {
+      document.getElementById('security-modal').classList.add('hidden');
+      pendingAction = null;
+      itemToDelete = null;
+    });
+
+    document.getElementById('verify-security').addEventListener('click', function() {
+      const code = document.getElementById('security-code-input').value;
+      const errorEl = document.getElementById('security-error');
+      
+      if (code === SECURITY_CODE) {
+        errorEl.classList.add('hidden');
+        document.getElementById('security-modal').classList.add('hidden');
+        
+        // Proceed with pending action
+        if (pendingAction === 'reset') {
+          document.getElementById('confirm-modal').classList.remove('hidden');
+        } else if (pendingAction === 'delete-item') {
+          document.getElementById('delete-item-modal').classList.remove('hidden');
+        } else if (pendingAction === 'edit-item') {
+          // Open edit modal with data
+          document.getElementById('edit-tanggal').value = itemToEdit.tanggal;
+          document.getElementById('edit-nik').value = itemToEdit.nik || '';
+          document.getElementById('edit-nama').value = itemToEdit.nama || '';
+          document.getElementById('edit-kesalahan-tulis').value = itemToEdit.kesalahan_tulis || '';
+          document.getElementById('edit-lain-lain').value = itemToEdit.lain_lain || '';
+          document.getElementById('edit-keterangan').value = itemToEdit.keterangan || '';
+          document.getElementById('edit-modal').classList.remove('hidden');
+        }
+        
+        pendingAction = null;
+      } else {
+        errorEl.classList.remove('hidden');
+        document.getElementById('security-code-input').value = '';
+        document.getElementById('security-code-input').focus();
+      }
+    });
+
+    // Allow Enter key to verify
+    document.getElementById('security-code-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        document.getElementById('verify-security').click();
+      }
+    });
+
+    // Helper functions untuk Google Sheets
+    async function uploadToGoogleSheets(dataArray) {
+      try {
+        // Filter hanya data yang belum dikirim (data baru)
+        const newData = dataArray.filter(item => !uploadedDataIds.has(item.id));
+        
+        if (newData.length === 0) {
+          showToast('Semua data sudah dikirim sebelumnya.', 'error');
+          return;
+        }
+        
+        // Sort by date ascending (earliest first) dan add row numbers dengan nomor urut yang benar
+        const sortedData = getSortedData(newData).map((item, index) => ({
+          no: index + 1,
+          id: item.id,
+          tanggal: item.tanggal,
+          nik: item.nik || '-',
+          nama: item.nama || '-',
+          kesalahan_tulis: item.kesalahan_tulis || '-',
+          lain_lain: item.lain_lain || '-',
+          keterangan: item.keterangan || '-'
+        }));
+
+        const payload = {
+          action: 'create',
+          data: sortedData
+        };
+
+        const response = await fetch(GOOGLE_SHEETS_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.text();
+        console.log('Upload result:', result);
+        
+        // Tandai data yang baru dikirim
+        newData.forEach(item => {
+          uploadedDataIds.add(item.id);
+        });
+      } catch (error) {
+        console.error('Error uploading to Google Sheets:', error);
+      }
+    }
+
+    async function deleteFromGoogleSheets(dataArray) {
+      try {
+        const payload = {
+          action: 'delete',
+          data: dataArray.map(item => ({
+            id: item.id,
+            tanggal: item.tanggal,
+            nik: item.nik || '-',
+            nama: item.nama || '-',
+            kesalahan_tulis: item.kesalahan_tulis || '-'
+          }))
+        };
+
+        const response = await fetch(GOOGLE_SHEETS_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.text();
+        console.log('Delete result:', result);
+      } catch (error) {
+        console.error('Error deleting from Google Sheets:', error);
+      }
+    }
+
+    async function deleteAllFromGoogleSheets() {
+      try {
+        const payload = {
+          action: 'deleteAll'
+        };
+
+        const response = await fetch(GOOGLE_SHEETS_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.text();
+        console.log('Delete all result:', result);
+      } catch (error) {
+        console.error('Error deleting all from Google Sheets:', error);
+      }
+    }
+
+    // Send to Google Sheets
+    document.getElementById('confirm-send').addEventListener('click', async function() {
+      this.disabled = true;
+      this.textContent = 'Mengirim...';
+
+      try {
+        await uploadToGoogleSheets(errorData);
+        
+        // Tandai semua data sebagai uploaded
+        errorData.forEach(item => {
+          uploadedDataIds.add(item.id);
+        });
+
+        this.disabled = false;
+        this.textContent = 'Ya, Buka Google Sheets';
+        document.getElementById('send-modal').classList.add('hidden');
+        showToast('✅ Data berhasil dikirim ke Google Sheets!', 'success');
+      } catch (error) {
+        console.error('Error:', error);
+        this.disabled = false;
+        this.textContent = 'Ya, Buka Google Sheets';
+      }
+    });
+
+    document.getElementById('cancel-send').addEventListener('click', function() {
+      document.getElementById('send-modal').classList.add('hidden');
+    });
+
+    // Reset button handler
+    document.getElementById('reset-btn').addEventListener('click', function() {
+      if (errorData.length === 0) {
+        showToast('Tidak ada data untuk direset.', 'error');
+        return;
+      }
+      pendingAction = 'reset';
+      document.getElementById('security-code-input').value = '';
+      document.getElementById('security-error').classList.add('hidden');
+      document.getElementById('security-modal').classList.remove('hidden');
+    });
+
+    // Send button handler
+    document.getElementById('send-btn').addEventListener('click', function() {
+      if (errorData.length === 0) {
+        showToast('Tidak ada data untuk dikirim.', 'error');
+        return;
+      }
+      // Clear browser's saved password
+      if (navigator.credentials) {
+        navigator.credentials.preventSilentAccess();
+      }
+      pendingAction = 'send';
+      document.getElementById('send-modal-msg').textContent = `Kirim ${errorData.length} data ke Google Sheets?`;
+      document.getElementById('send-modal').classList.remove('hidden');
+    });
+
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const existing = document.querySelector('.toast-notification');
+      if (existing) existing.remove();
+      
+      const toast = document.createElement('div');
+      toast.className = `toast-notification fixed bottom-4 right-4 px-6 py-3 rounded-xl shadow-lg z-50 flex items-center gap-2 ${
+        type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+      }`;
+      toast.innerHTML = `
+        <span>${type === 'success' ? '���������' : '❌'}</span>
+        <span>${message}</span>
+      `;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Data handler
+    const dataHandler = {
+      onDataChanged(data) {
+        errorData = data;
+        renderTable();
+      }
+    };
+
+    // Element SDK config
+    const elementHandler = {
+      defaultConfig,
+      onConfigChange: async (config) => {
+        const title = config.app_title || defaultConfig.app_title;
+        document.getElementById('app-title').textContent = title;
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ["app_title", config.app_title || defaultConfig.app_title]
+      ])
+    };
+
+    // Initialize
+    async function init() {
+      initLogin();
+      
+      deletedDefaultEmployees = loadDeletedEmployees();
+      employees = employees.filter(emp => !deletedDefaultEmployees.includes(emp.nik));
+      loadCustomEmployees();
+      populateNikDropdown();
+      renderEmployeesList();
+      
+      document.getElementById('tanggal').valueAsDate = new Date();
+      
+      if (window.elementSdk) {
+        window.elementSdk.init(elementHandler);
+      }
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          showToast('Gagal menghubungkan ke database.', 'error');
+        }
+      }
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9caaadbfd037ff8d',t:'MTc3MDU0OTAwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
